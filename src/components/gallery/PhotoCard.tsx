@@ -1,5 +1,6 @@
 import { Heart } from 'lucide-react'
 import { photoTitle } from '../../lib/labels'
+import { SEO } from '../../lib/seo'
 import type { Photo } from '../../types'
 
 interface PhotoCardProps {
@@ -25,7 +26,7 @@ export function PhotoCard({ photo, index, favorite, onOpen, onToggleFavorite }: 
       >
         <img
           src={photo.image_url}
-          alt={title}
+          alt={`${title} · diseño de uñas ${photo.color} – ${SEO.brand}, ${SEO.city}`}
           loading="lazy"
           decoding="async"
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"

@@ -5,6 +5,7 @@ import { inputClass, primaryButton } from '../components/admin/styles'
 import { GoldSparkles } from '../components/decor/Sparkles'
 import { BrandLogo } from '../components/layout/BrandLogo'
 import { FullScreenLoader } from '../components/ui/Skeletons'
+import { usePageMeta } from '../hooks/usePageMeta'
 import { useSession } from '../hooks/useSession'
 import { supabase } from '../lib/supabase'
 
@@ -24,6 +25,7 @@ function loginError(message: string): string {
 }
 
 export function LoginPage() {
+  usePageMeta('Ingresar · Rossi Nails', { noindex: true })
   const session = useSession()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')

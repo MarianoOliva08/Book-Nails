@@ -68,6 +68,16 @@ Para activarla desde el panel de Supabase:
 
 Solo responde a usuarios con sesión iniciada y bloquea direcciones internas.
 
+## SEO
+
+- Textos, ciudad y servicios: **`src/lib/seo.ts`** (un solo lugar para editar).
+- En el build se completan `index.html` (título, descripción, Open Graph, datos schema.org `NailSalon`)
+  y se generan `robots.txt` y `sitemap.xml`.
+- La URL pública se detecta sola en Vercel. Con dominio propio, cargar `VITE_SITE_URL=https://tudominio.com`
+  en las variables de entorno de Vercel y volver a publicar.
+- `/login` y `/admin` llevan `noindex` (no aparecen en Google).
+- Imagen para compartir: `public/og-image.jpg` (1200×630). Íconos: `public/icon-*.png`, `favicon*`.
+
 ## Estructura
 
 ```

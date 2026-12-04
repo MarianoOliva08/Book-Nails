@@ -1,4 +1,5 @@
 import { BRAND_NAME, BRAND_TAGLINE } from '../../lib/brand'
+import { SEO } from '../../lib/seo'
 import { onlyDigits } from '../../lib/format'
 import type { Settings } from '../../types'
 import { Butterfly } from '../decor/Butterfly'
@@ -38,7 +39,9 @@ export function Hero({ settings }: { settings: Settings }) {
           <SocialButton item={instagram} />
         </div>
         <div className="flex flex-col items-center">
-          <h1 className="sr-only">{BRAND_NAME}</h1>
+          <h1 className="sr-only">
+            {BRAND_NAME} · Manicura y pedicura en {SEO.city}, {SEO.region}
+          </h1>
           <BrandLogo />
         </div>
         <div className="pb-2">

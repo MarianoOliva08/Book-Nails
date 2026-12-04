@@ -1,5 +1,5 @@
 import { RefreshCw } from 'lucide-react'
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import {
   BookingButton,
@@ -12,10 +12,14 @@ import {
   Hero,
   PhotoModal,
 } from '../components'
+import { AboutSection } from '../components/layout/AboutSection'
 import { GallerySkeleton } from '../components/ui/Skeletons'
 import { useCatalog } from '../hooks/useCatalog'
+import { usePageMeta } from '../hooks/usePageMeta'
 import { COMBOS_TITLE } from '../lib/brand'
 import { colorLabel as labelOf, GALLERY_TABS } from '../lib/labels'
+import { SEO } from '../lib/seo'
+import { updateBusinessStructuredData } from '../lib/structuredData'
 import type { GalleryFilter, Photo, Service } from '../types'
 
 interface BookingState {
@@ -37,6 +41,11 @@ export function HomePage() {
   const [viewing, setViewing] = useState<Photo | null>(null)
   const [booking, setBooking] = useState<BookingState>({ open: false, serviceId: null, photo: null })
   const galleryRef = useRef<HTMLElement>(null)
+
+  usePageMeta(SEO.title)
+  useEffect(() => {
+    if (!loading) updateBusinessStructuredData(settings, services)
+  }, [loading, settings, services])
 
   // Filtro combinado: categoría (pestaña) + color
   const byCategory = useMemo(
@@ -134,6 +143,7 @@ export function HomePage() {
             showPrices={settings.show_prices}
             onSelect={(service: Service) => openBooking(service.id, null)}
           />
+          <AboutSection />
         </div>
 
         <Footer />
